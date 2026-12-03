@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.bear'
+version = '0.0.1-SNAPSHOT'
+description = 'study-board'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+
+ext {
+    set('springAiVersion', '2.0.2')
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+dependencies {
+    
+    // implementation 'org.springframework.security:spring-security-crypto'
+
+    // spring security 모듈 추가
+    // 인증/인가 핵심 모듈 (필터 체인, 로그인, 비밀번호 암호화(crypto) 포함)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // 테스트용 모듈 (@WithMockUser 등 가짜 사용자로 테스트 가능)
+    testImplementation 'org.springframework.security:spring-security-test'
+    // BcryptPassword4jPasswordEncoder가 내부에서 사용하는 라이브러리
+    implementation 'com.password4j:password4j:1.8.4'
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.13.0'       // 코드에서 직접 쓰는 API
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'         // API 의 실제 구현 (실행할 때만 필요)
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'      // Payload JSON 을 읽고 쓰는 부분 (실행할 때만 필요)
+
+    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
+    compileOnly 'org.projectlombok:lombok'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'com.h2database:h2'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

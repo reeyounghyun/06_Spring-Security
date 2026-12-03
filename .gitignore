@@ -1,0 +1,9 @@
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+
+### Secrets (Spring config) ###
+application*.yml
+application*.yaml
